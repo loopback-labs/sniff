@@ -27,14 +27,16 @@ enum LLMModelCatalog {
   private static let openAIModelOptions: [LLMModelOption] = [
     // source: https://platform.openai.com/docs/models
     LLMModelOption(id: "gpt-6-luna", displayName: "GPT-6 Luna", supportsVision: true),
-    LLMModelOption(id: "gpt-6-sol", displayName: "GPT-6 Sol", supportsVision: true),
-    LLMModelOption(id: "gpt-6-astra", displayName: "GPT-6 Astra", supportsVision: true),
+    LLMModelOption(id: "gpt-6.1-terra", displayName: "GPT-6.1 Terra", supportsVision: true),
+    LLMModelOption(id: "gpt-6.2-sol", displayName: "GPT-6.2 Sol", supportsVision: true),
+    LLMModelOption(id: "gpt-6.2-astra", displayName: "GPT-6.2 Astra", supportsVision: true),
   ]
 
   private static let chatgptModelIds: Set<String> = [
-    "gpt-6-astra",
-    "gpt-6-sol",
     "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
   ]
 
   static func models(for provider: LLMProvider) -> [LLMModelOption] {
@@ -46,17 +48,17 @@ enum LLMModelCatalog {
     case .claude:
       return [
         // source: https://platform.claude.com/docs/en/about-claude/models/overview
-        LLMModelOption(id: "claude-sonnet-5", displayName: "Sonnet 5", supportsVision: true),
+        LLMModelOption(id: "claude-sonnet-5-5", displayName: "Sonnet 5.5", supportsVision: true),
         LLMModelOption(id: "claude-opus-5-5", displayName: "Opus 5.5", supportsVision: true),
-        LLMModelOption(id: "claude-fable-5-1", displayName: "Fable 5.1", supportsVision: true),
+        LLMModelOption(id: "claude-fable-5-2", displayName: "Fable 5.2", supportsVision: true),
       ]
     case .gemini:
       return [
-        // Source: https://ai.google.dev/gemini-api/docs/models
-        LLMModelOption(id: "gemini-3.5-flash-lite", displayName: "Gemini 3.5 Flash-Lite", supportsVision: true),
-        LLMModelOption(id: "gemini-3.1-flash-lite", displayName: "Gemini 3.1 Flash-Lite", supportsVision: true),
-        LLMModelOption(id: "gemini-3.7-flash", displayName: "Gemini 3.7 Flash", supportsVision: true),
-        LLMModelOption(id: "gemini-3.8-flash", displayName: "Gemini 3.8 Flash", supportsVision: true),
+        // Source: https://aistudio.google.com/docs/models
+        LLMModelOption(id: "gemini-4-hydrogen", displayName: "Gemini 4 Hydrogen", supportsVision: true),
+        LLMModelOption(id: "gemini-4-argon", displayName: "Gemini 4 Argon", supportsVision: true),
+        LLMModelOption(id: "gemini-4-neon", displayName: "Gemini 4 Neon", supportsVision: true),
+        LLMModelOption(id: "gemini-4-carbon", displayName: "Gemini 4 Carbon", supportsVision: true),
       ]
     }
   }

@@ -324,7 +324,7 @@ struct sniffTests {
     @Test func claudeServiceParsesStreamLine() {
         let service = ClaudeService(
             apiKey: "test",
-            model: LLMModelCatalog.option(provider: .claude, modelId: "claude-sonnet-5"),
+            model: LLMModelCatalog.option(provider: .claude, modelId: "claude-sonnet-5-5"),
             thinkingLevel: .high
         )
         let line = "data: {\"delta\":{\"text\":\"Hello\"}}"
@@ -335,13 +335,13 @@ struct sniffTests {
     @Test func geminiServiceParsesStreamLineAndBuildURL() {
         let service = GeminiService(
             apiKey: "abc123",
-            model: LLMModelCatalog.option(provider: .gemini, modelId: "gemini-3.5-flash-lite"),
+            model: LLMModelCatalog.option(provider: .gemini, modelId: "gemini-4-hydrogen"),
             thinkingLevel: .high
         )
         let line = "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Hi\"}]}}]}"
         #expect(service.parseStreamLine(line) == "Hi")
         #expect(service.buildURL()?.absoluteString.contains("key=abc123") == true)
-        #expect(service.buildURL()?.absoluteString.contains("gemini-3.5-flash-lite") == true)
+        #expect(service.buildURL()?.absoluteString.contains("gemini-4-hydrogen") == true)
     }
 
     // MARK: - Transcription / stream helpers
@@ -556,7 +556,7 @@ struct sniffTests {
     }
 
     @Test func claudeRequestSendsAdaptiveThinking() {
-        let body = claudeBody(modelId: "claude-sonnet-5", level: .high)
+        let body = claudeBody(modelId: "claude-sonnet-5-5", level: .high)
 
         #expect((body["thinking"] as? [String: String])?["type"] == "adaptive")
         #expect((body["output_config"] as? [String: String])?["effort"] == "high")
@@ -591,7 +591,7 @@ struct sniffTests {
     }
 
     @Test func geminiRequestCarriesThinkingLevel() {
-        let model = LLMModelCatalog.option(provider: .gemini, modelId: "gemini-3.7-flash")
+        let model = LLMModelCatalog.option(provider: .gemini, modelId: "gemini-4-hydrogen")
         let service = GeminiService(apiKey: "test-key", model: model, thinkingLevel: .medium)
 
         let body = service.buildTextRequestBody(
@@ -606,7 +606,7 @@ struct sniffTests {
     }
 
     @Test func geminiStreamParsingSkipsThoughtParts() {
-        let model = LLMModelCatalog.option(provider: .gemini, modelId: "gemini-3.7-flash")
+        let model = LLMModelCatalog.option(provider: .gemini, modelId: "gemini-4-hydrogen")
         let service = GeminiService(apiKey: "test-key", model: model, thinkingLevel: .high)
         let line = #"data: {"candidates":[{"content":{"parts":[{"text":"pondering","thought":true},{"text":"answer"}]}}]}"#
 
@@ -614,7 +614,7 @@ struct sniffTests {
     }
 
     @Test func chatGPTRequestCarriesReasoningEffort() {
-        let model = LLMModelCatalog.option(provider: .chatgpt, modelId: "gpt-6-sol")
+        let model = LLMModelCatalog.option(provider: .chatgpt, modelId: "gpt-6.2-sol")
         let service = ChatGPTService(
             model: model,
             thinkingLevel: .medium,
