@@ -602,15 +602,16 @@ struct sniffTests {
         let config = body["generationConfig"] as? [String: Any]
 
         #expect((config?["thinkingConfig"] as? [String: String])?["thinkingLevel"] == "MEDIUM")
+        #expect(config?["maxOutputTokens"] == nil)
         #expect(config?["temperature"] == nil)
     }
 
     @Test func geminiStreamParsingSkipsThoughtParts() {
         let model = LLMModelCatalog.option(provider: .gemini, modelId: "gemini-helium")
         let service = GeminiService(apiKey: "test-key", model: model, thinkingLevel: .high)
-        let line = #"data: {"candidates":[{"content":{"parts":[{"text":"pondering","thought":true},{"text":"answer"}]}}]}"#
+        let line = #"data: {"candidates":[{"content":{"parts":[{"text":"pondering","thought":true},{"text":"part1"},{"text":"part2"}]}}]}"#
 
-        #expect(service.parseStreamLine(line) == "answer")
+        #expect(service.parseStreamLine(line) == "part1part2")
     }
 
     @Test func chatGPTRequestCarriesReasoningEffort() {

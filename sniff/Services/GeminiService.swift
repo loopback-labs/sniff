@@ -42,11 +42,12 @@ class GeminiService: BaseLLMService {
     }
 
     private func generationConfig(for options: LLMRequestOptions) -> [String: Any] {
-        var config: [String: Any] = ["maxOutputTokens": options.maxTokens]
-        if model.supportsThinkingLevel {
-            config["thinkingConfig"] = ["thinkingLevel": thinkingLevel.geminiThinkingLevel]
+        // Gemini counts thinking tokens against maxOutputTokens, so passing a tight
+        // output cap lets reasoning exhaust the budget before the answer finishes.
+        guard model.supportsThinkingLevel else {
+            return ["maxOutputTokens": options.maxTokens]
         }
-        return config
+        return ["thinkingConfig": ["thinkingLevel": thinkingLevel.geminiThinkingLevel]]
     }
 
     override func parseStreamLine(_ line: String) -> String? {
@@ -59,9 +60,12 @@ class GeminiService: BaseLLMService {
               let content = firstCandidate["content"] as? [String: Any],
               let parts = content["parts"] as? [[String: Any]] else { return nil }
 
-        // Thought parts also carry `text`, so skip them rather than taking parts[0] blindly.
-        let answerPart = parts.first { ($0["thought"] as? Bool) != true }
-        return answerPart?["text"] as? String
+        // Thought parts also carry `text`, so skip them instead of leaking internal reasoning.
+        let text = parts
+            .filter { ($0["thought"] as? Bool) != true }
+            .compactMap { $0["text"] as? String }
+            .joined()
+        return text.isEmpty ? nil : text
     }
 
     override func isStreamDone(_ delta: String) -> Bool {
