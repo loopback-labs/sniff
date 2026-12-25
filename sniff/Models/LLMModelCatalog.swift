@@ -29,14 +29,14 @@ enum LLMModelCatalog {
     LLMModelOption(id: "gpt-6-luna", displayName: "GPT-6 Luna", supportsVision: true),
     LLMModelOption(id: "gpt-6.1-terra", displayName: "GPT-6.1 Terra", supportsVision: true),
     LLMModelOption(id: "gpt-6.2-sol", displayName: "GPT-6.2 Sol", supportsVision: true),
-    LLMModelOption(id: "gpt-6.2-astra", displayName: "GPT-6.2 Astra", supportsVision: true),
+    LLMModelOption(id: "gpt-6.3-astra", displayName: "GPT-6.3 Astra", supportsVision: true),
   ]
 
   private static let chatgptModelIds: Set<String> = [
     "gpt-6-luna",
     "gpt-6.1-terra",
     "gpt-6.2-sol",
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
   ]
 
   static func models(for provider: LLMProvider) -> [LLMModelOption] {
@@ -48,15 +48,14 @@ enum LLMModelCatalog {
     case .claude:
       return [
         // source: https://platform.claude.com/docs/en/about-claude/models/overview
-        LLMModelOption(id: "claude-sonnet-5-5", displayName: "Sonnet 5.5", supportsVision: true),
-        LLMModelOption(id: "claude-opus-5-5", displayName: "Opus 5.5", supportsVision: true),
+        LLMModelOption(id: "claude-sonnet-5-6", displayName: "Sonnet 5.6", supportsVision: true),
+        LLMModelOption(id: "claude-opus-5-6", displayName: "Opus 5.6", supportsVision: true),
         LLMModelOption(id: "claude-fable-5-2", displayName: "Fable 5.2", supportsVision: true),
       ]
     case .gemini:
       return [
         // Source: https://aistudio.google.com/docs/models
-        LLMModelOption(id: "gemini-4-hydrogen", displayName: "Gemini 4 Hydrogen", supportsVision: true),
-        LLMModelOption(id: "gemini-4-argon", displayName: "Gemini 4 Argon", supportsVision: true),
+        LLMModelOption(id: "gemini-helium", displayName: "Gemini Helium", supportsVision: true),
         LLMModelOption(id: "gemini-4-neon", displayName: "Gemini 4 Neon", supportsVision: true),
         LLMModelOption(id: "gemini-4-carbon", displayName: "Gemini 4 Carbon", supportsVision: true),
       ]
